@@ -353,7 +353,7 @@ function M.get(p, bg_variant)
   h.NeogitRemote                    = { fg = p.constant }
   h.NeogitObjectId                  = { fg = p.string }
   h.NeogitFilePath                  = { fg = p.definition, underline = true }
-  h.NeogitFold                      = { fg = p.line_nr }
+  h.NeogitFold                      = { fg = p.normal }
   h.NeogitCommitViewHeader          = { fg = p.fg, bg = p.cursor_line }
 
   h.NeogitHunkHeader                = { fg = p.fg, bg = p.sl_bg }
