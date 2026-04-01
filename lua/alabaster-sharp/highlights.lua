@@ -349,41 +349,117 @@ function M.get(p, bg_variant)
   h.GitSignsCurrentLineBlame        = { fg = p.line_nr }
 
   -- ── Neogit ────────────────────────────────────────────────────────────
-  h.NeogitBranch                    = { fg = p.definition }
-  h.NeogitRemote                    = { fg = p.constant }
-  h.NeogitObjectId                  = { fg = p.string }
-  h.NeogitFilePath                  = { fg = p.definition, underline = true }
-  h.NeogitFold                      = { fg = p.normal }
-  h.NeogitCommitViewHeader          = { fg = p.fg, bg = p.cursor_line }
+  -- Status buffer base
+  h.NeogitNormal                    = { fg = p.fg, bg = p.bg }
+  h.NeogitFloat                     = { fg = p.fg, bg = p.float_bg }
+  h.NeogitFloatBorder               = { fg = p.border, bg = p.float_bg }
+  h.NeogitFold                      = { fg = p.fg }
+  h.NeogitFoldColumn                = { fg = p.line_nr, bg = p.bg }
+  h.NeogitSignColumn                = { bg = p.bg }
 
-  h.NeogitHunkHeader                = { fg = p.fg, bg = p.sl_bg }
-  h.NeogitHunkHeaderHighlight       = { fg = p.fg, bg = p.border }
-  h.NeogitHunkHeaderCursor          = { fg = p.fg, bg = p.border }
+  -- Branches / refs
+  h.NeogitBranch                    = { fg = p.definition, bold = true }
+  h.NeogitBranchHead                = { fg = p.definition, bold = true, underline = true }
+  h.NeogitRemote                    = { fg = p.constant, bold = true }
+  h.NeogitObjectId                  = { fg = p.line_nr }
+  h.NeogitStash                     = { fg = p.comment }
+  h.NeogitTagName                   = { fg = p.constant }
+  h.NeogitTagDistance               = { fg = p.line_nr }
+  h.NeogitStatusHEAD                = { fg = p.fg, bold = true }
 
-  h.NeogitDiffContext               = { fg = p.fg, bg = p.bg }
-  h.NeogitDiffContextHighlight      = { fg = p.fg, bg = p.cursor_line }
-  h.NeogitDiffContextCursor         = { fg = p.fg, bg = p.cursor_line }
-  h.NeogitDiffAdd                   = { fg = p.diff_add_fg, bg = p.diff_add }
-  h.NeogitDiffAddHighlight          = { fg = p.diff_add_fg, bg = p.diff_add }
-  h.NeogitDiffAddCursor             = { fg = p.diff_add_fg, bg = p.diff_add }
-  h.NeogitDiffDelete                = { fg = p.diff_delete_fg, bg = p.diff_delete }
-  h.NeogitDiffDeleteHighlight       = { fg = p.diff_delete_fg, bg = p.diff_delete }
-  h.NeogitDiffDeleteCursor          = { fg = p.diff_delete_fg, bg = p.diff_delete }
+  -- Section headers
+  h.NeogitSectionHeader             = { fg = p.fg, bold = true }
+  h.NeogitSectionHeaderCount        = { fg = p.line_nr }
 
-  h.NeogitStagedChanges             = { fg = p.string }
-  h.NeogitStagedChangesRegion       = { bg = p.diff_add }
-  h.NeogitUnstagedChanges           = { fg = p.warning }
-  h.NeogitUnstagedChangesRegion     = { bg = p.diff_change }
-  h.NeogitUntrackedfiles            = { fg = p.line_nr }
-
-  h.NeogitChangeAdded               = { fg = p.diff_add_fg }
-  h.NeogitChangeDeleted             = { fg = p.diff_delete_fg }
-  h.NeogitChangeModified            = { fg = p.diff_change_fg }
+  -- Change labels
+  h.NeogitChangeModified            = { fg = p.comment }
+  h.NeogitChangeAdded               = { fg = p.string }
+  h.NeogitChangeDeleted             = { fg = p.error }
   h.NeogitChangeRenamed             = { fg = p.definition }
-  h.NeogitChangeCopied              = { fg = p.definition }
-  h.NeogitChangeUpdated             = { fg = p.diff_change_fg }
+  h.NeogitChangeUpdated             = { fg = p.definition }
+  h.NeogitChangeCopied              = { fg = p.constant }
   h.NeogitChangeNewFile             = { fg = p.string }
   h.NeogitChangeUnmerged            = { fg = p.error }
+
+  -- Diff
+  h.NeogitDiffHeader                = { fg = p.fg, bg = p.sl_bg, bold = true }
+  h.NeogitDiffContext               = { fg = p.fg, bg = p.bg }
+  h.NeogitDiffAdd                   = { fg = p.diff_add_fg, bg = p.diff_add }
+  h.NeogitDiffDelete                = { fg = p.diff_delete_fg, bg = p.diff_delete }
+  h.NeogitHunkHeader                = { fg = p.comment, bg = p.sl_bg }
+
+  -- Diff — cursor context (accented)
+  h.NeogitDiffHeaderHighlight       = { fg = p.fg, bg = p.border, bold = true }
+  h.NeogitDiffContextHighlight      = { fg = p.fg, bg = p.cursor_line }
+  h.NeogitDiffAddHighlight          = { fg = p.diff_add_fg, bg = p.diff_add }
+  h.NeogitDiffDeleteHighlight       = { fg = p.diff_delete_fg, bg = p.diff_delete }
+  h.NeogitHunkHeaderHighlight       = { fg = p.comment, bg = p.border }
+
+  -- Diff — cursor line
+  h.NeogitDiffHeaderCursor          = { fg = p.fg, bg = p.border, bold = true }
+  h.NeogitDiffContextCursor         = { fg = p.fg, bg = p.cursor_line }
+  h.NeogitDiffAddCursor             = { fg = p.diff_add_fg, bg = p.diff_add }
+  h.NeogitDiffDeleteCursor          = { fg = p.diff_delete_fg, bg = p.diff_delete }
+  h.NeogitHunkHeaderCursor          = { fg = p.comment, bg = p.border }
+
+  -- Inline diff (word-level)
+  h.NeogitDiffAddInline             = { fg = p.diff_add_fg, bg = p.diff_add, bold = true }
+  h.NeogitDiffDeleteInline          = { fg = p.diff_delete_fg, bg = p.diff_delete, bold = true }
+
+  -- Active item
+  h.NeogitActiveItem                = { bg = p.cursor_line }
+
+  -- File path / commit view
+  h.NeogitFilePath                  = { fg = p.definition }
+  h.NeogitCommitViewHeader          = { fg = p.fg, bold = true }
+
+  -- Graph
+  h.NeogitGraphAuthor               = { fg = p.definition }
+  h.NeogitGraphGray                 = { fg = p.line_nr }
+  h.NeogitGraphBoldGray             = { fg = p.line_nr, bold = true }
+  h.NeogitGraphRed                  = { fg = p.error }
+  h.NeogitGraphBoldRed              = { fg = p.error, bold = true }
+  h.NeogitGraphGreen                = { fg = p.string }
+  h.NeogitGraphBoldGreen            = { fg = p.string, bold = true }
+  h.NeogitGraphYellow               = { fg = p.comment }
+  h.NeogitGraphBoldYellow           = { fg = p.comment, bold = true }
+  h.NeogitGraphBlue                 = { fg = p.definition }
+  h.NeogitGraphBoldBlue             = { fg = p.definition, bold = true }
+  h.NeogitGraphPurple               = { fg = p.constant }
+  h.NeogitGraphBoldPurple           = { fg = p.constant, bold = true }
+  h.NeogitGraphCyan                 = { fg = p.string }
+  h.NeogitGraphBoldCyan             = { fg = p.string, bold = true }
+  h.NeogitGraphWhite                = { fg = p.fg }
+  h.NeogitGraphBoldWhite            = { fg = p.fg, bold = true }
+  h.NeogitGraphBlack                = { fg = p.line_nr }
+  h.NeogitGraphBoldBlack            = { fg = p.line_nr, bold = true }
+  h.NeogitGraphOrange               = { fg = p.warning }
+
+  -- Popups
+  h.NeogitPopupSectionTitle         = { fg = p.fg, bold = true }
+  h.NeogitPopupBranchName           = { fg = p.definition, bold = true }
+  h.NeogitPopupBold                 = { bold = true }
+  h.NeogitPopupSwitchKey            = { fg = p.definition }
+  h.NeogitPopupSwitchEnabled        = { fg = p.string }
+  h.NeogitPopupSwitchDisabled       = { fg = p.line_nr }
+  h.NeogitPopupOptionKey            = { fg = p.definition }
+  h.NeogitPopupOptionEnabled        = { fg = p.string }
+  h.NeogitPopupOptionDisabled       = { fg = p.line_nr }
+  h.NeogitPopupConfigKey            = { fg = p.definition }
+  h.NeogitPopupConfigEnabled        = { fg = p.string }
+  h.NeogitPopupConfigDisabled       = { fg = p.line_nr }
+  h.NeogitPopupActionKey            = { fg = p.definition }
+  h.NeogitPopupActionDisabled       = { fg = p.line_nr }
+
+  -- Command history
+  h.NeogitCommandText               = { fg = p.fg }
+  h.NeogitCommandTime               = { fg = p.line_nr }
+  h.NeogitCommandCodeNormal         = { fg = p.string }
+  h.NeogitCommandCodeError          = { fg = p.error }
+
+  -- Commit select buffer
+  h.NeogitFloatHeader               = { fg = p.fg, bg = p.sl_bg, bold = true }
+  h.NeogitFloatHeaderHighlight      = { fg = p.definition, bg = p.sl_bg, bold = true }
 
   -- ── fzf-lua ───────────────────────────────────────────────────────────
   h.FzfLuaNormal                    = { fg = p.fg, bg = p.float_bg }
