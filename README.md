@@ -13,6 +13,9 @@ From Alabaster: only four things get color. Everything else is plain text.
 | Comments | Dark amber | `#664400` |
 | Definitions (functions, types, modules) | Royal blue | `#1040B0` |
 
+## Screenshot
+
+<img width="1905" height="1249" alt="image" src="https://github.com/user-attachments/assets/af534c44-93d4-45c0-ab3a-2ae1e036d4fb" />
 
 ## Variants
 
