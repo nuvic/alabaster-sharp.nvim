@@ -15,7 +15,7 @@ From Alabaster: only four things get color. Everything else is plain text.
 
 ## Screenshot
 
-<img width="1905" height="1249" alt="image" src="https://github.com/user-attachments/assets/af534c44-93d4-45c0-ab3a-2ae1e036d4fb" />
+<img width="1557" height="1090" alt="image" src="https://github.com/user-attachments/assets/79f769a6-f042-4184-999a-15e00c343870" />
 
 ## Variants
 
