@@ -218,7 +218,7 @@ function M.get(p, bg_variant)
   h["@function.method.call"]        = { fg = p.fg }
   h["@constructor"]                 = { link = "Function" }
   h["@type"]                        = { link = "Type" }
-  h["@type.builtin"]                = { link = "Type" }
+  h["@type.builtin"]                = { fg = p.fg }
   h["@type.definition"]             = { link = "Type" }
   h["@type.qualifier"]              = { fg = p.fg }
   h["@module"]                      = { link = "Type" }
@@ -303,7 +303,7 @@ function M.get(p, bg_variant)
   h["@lsp.type.struct"]             = { link = "Type" }
   h["@lsp.type.enum"]               = { link = "Type" }
   h["@lsp.type.enumMember"]         = { link = "Constant" }
-  h["@lsp.type.type"]               = { link = "Type" }
+  h["@lsp.type.type"]               = { fg = p.fg }
   h["@lsp.type.typeParameter"]      = { link = "Type" }
   h["@lsp.type.namespace"]          = { link = "Type" }
   h["@lsp.type.decorator"]          = { link = "Type" }
