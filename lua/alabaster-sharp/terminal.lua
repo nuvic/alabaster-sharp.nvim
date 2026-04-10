@@ -21,7 +21,7 @@ function M.set(p)
   vim.g.terminal_color_12 = "#1850C8"    -- bright blue (slightly lighter)
   vim.g.terminal_color_13 = "#6B2AB0"    -- bright magenta (lighter violet)
   vim.g.terminal_color_14 = "#006880"    -- bright cyan
-  vim.g.terminal_color_15 = "#F8F6F2"    -- bright white
+  vim.g.terminal_color_15 = "#F8F8F6"    -- bright white
 end
 
 return M
