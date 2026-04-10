@@ -297,21 +297,36 @@ function M.get(p, bg_variant)
   h["@conceal"]                     = { fg = p.line_nr }
 
   -- ── LSP semantic tokens ───────────────────────────────────────────────
-  -- Types / structural definitions → blue
-  h["@lsp.type.class"]              = { link = "Type" }
-  h["@lsp.type.interface"]          = { link = "Type" }
-  h["@lsp.type.struct"]             = { link = "Type" }
-  h["@lsp.type.enum"]               = { link = "Type" }
+  -- All usage sites: plain. Declaration sites get blue via typemod below.
+  h["@lsp.type.class"]              = { fg = p.fg }
+  h["@lsp.type.interface"]          = { fg = p.fg }
+  h["@lsp.type.struct"]             = { fg = p.fg }
+  h["@lsp.type.enum"]               = { fg = p.fg }
   h["@lsp.type.enumMember"]         = { link = "Constant" }
   h["@lsp.type.type"]               = { fg = p.fg }
-  h["@lsp.type.typeParameter"]      = { link = "Type" }
-  h["@lsp.type.namespace"]          = { link = "Type" }
-  h["@lsp.type.decorator"]          = { link = "Type" }
+  h["@lsp.type.typeParameter"]      = { fg = p.fg }
+  h["@lsp.type.namespace"]          = { fg = p.fg }
+  h["@lsp.type.decorator"]          = { fg = p.fg }
 
-  -- Functions → blue
-  h["@lsp.type.function"]           = { link = "Function" }
-  h["@lsp.type.method"]             = { link = "Function" }
-  h["@lsp.type.macro"]              = { link = "Constant" }
+  -- Functions: calls plain, declarations blue via typemod below
+  h["@lsp.type.function"]           = { fg = p.fg }
+  h["@lsp.type.method"]             = { fg = p.fg }
+  h["@lsp.type.macro"]              = { fg = p.fg }
+
+  -- Declaration / definition sites → blue (more specific, overrides type rules above)
+  h["@lsp.mod.declaration"]                    = { fg = p.fg }  -- reset catch-all
+  h["@lsp.typemod.class.declaration"]          = { fg = p.definition }
+  h["@lsp.typemod.class.definition"]           = { fg = p.definition }
+  h["@lsp.typemod.interface.declaration"]      = { fg = p.definition }
+  h["@lsp.typemod.struct.declaration"]         = { fg = p.definition }
+  h["@lsp.typemod.enum.declaration"]           = { fg = p.definition }
+  h["@lsp.typemod.function.declaration"]       = { fg = p.definition }
+  h["@lsp.typemod.function.definition"]        = { fg = p.definition }
+  h["@lsp.typemod.method.declaration"]         = { fg = p.definition }
+  h["@lsp.typemod.macro.declaration"]          = { fg = p.definition }
+  h["@lsp.typemod.type.declaration"]           = { fg = p.definition }
+  h["@lsp.typemod.namespace.declaration"]      = { fg = p.definition }
+  h["@lsp.typemod.enumMember.defaultLibrary"]  = { fg = p.fg }
 
   -- Variables / parameters → no color
   h["@lsp.type.variable"]           = { fg = p.fg }
